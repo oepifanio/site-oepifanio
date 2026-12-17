@@ -248,3 +248,7 @@ body { overflow-x: hidden; }
   /* Imagens nunca vazam */
   img                 { max-width: 100%; height: auto; display: block; }
 }
+
+.proj-img img{position:relative;z-index:1;max-height:110px;max-width:70%;object-fit:contain;opacity:.9;transition:all .25s}
+.proj-card:hover .proj-img img{opacity:1;filter:drop-shadow(0 0 14px rgba(0,229,255,0.35))}
+.skill-cat .tl-tags{margin-top:4px}
