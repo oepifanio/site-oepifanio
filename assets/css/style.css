@@ -286,3 +286,33 @@ body { overflow-x: hidden; }
 .janela span{padding:8px 14px;font:11px 'Fira Code',monospace;color:#7f8ba0;background:#111827;border-bottom:1px solid #253044}
 .proj-img .janela img{width:100%;height:auto;flex:1;min-height:0;max-width:none;max-height:none;object-fit:cover;object-position:top;padding:0;margin:0;border-radius:0}
 .projects-grid .proj-img{height:260px;padding:0}
+
+/* editor */
+:root{--muted:#8b97ab}
+body{padding-bottom:28px}
+.nav-link{text-transform:none;letter-spacing:0}
+.section-tag{text-transform:none;letter-spacing:0}
+.term-out{height:330px}
+.editor{background:#0b0f18;border:1px solid #253044;border-radius:12px;overflow:hidden;font-family:'Fira Code',monospace}
+.editor-bar{display:flex;align-items:center;gap:8px;padding:0 16px;background:#111827;border-bottom:1px solid #253044}
+.editor-bar .dot{width:11px;height:11px;border-radius:50%}
+.aba{margin-left:10px;padding:11px 18px;font-size:12px;color:#e8eef7;background:#0b0f18;border-top:2px solid #86afcb}
+.codigo{counter-reset:l;padding:16px 0;font-size:14px;line-height:2;color:#c9d3e3}
+.codigo .l{counter-increment:l;position:relative;padding:0 20px 0 62px}
+.codigo .l::before{content:counter(l);position:absolute;left:0;width:40px;text-align:right;color:#48536a}
+.codigo .k{color:#86afcb}.codigo .s{color:#a8cfa0}.codigo .kw{color:#c3a6e0}.codigo .v{color:#fff}.codigo .p,.codigo .com{color:#6f7c93}
+.codigo a{color:#a8cfa0;text-decoration:none;display:inline-block;padding:4px 0}
+.codigo a:hover{text-decoration:underline}
+.gitlog{padding:20px 24px 8px;font-size:13.5px;line-height:1.9;color:#c9d3e3}
+.gitlog .cmd{color:#fff;font-weight:600;margin-bottom:14px}
+.gitlog article{position:relative;padding:0 0 26px 30px}
+.gitlog article::before{content:'';position:absolute;left:5px;top:12px;bottom:-12px;width:1px;background:#33415c}
+.gitlog article:last-child::before{display:none}
+.gitlog article::after{content:'';position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;background:#86afcb}
+.gitlog .hash{color:#d9c58b}.gitlog .head{color:#86afcb}.gitlog .autor{color:#6f7c93}
+.gitlog h3{margin:8px 0 4px;font-size:16px;color:#fff;font-family:'Fira Code',monospace}
+.gitlog p{color:#9aa6ba;max-width:70ch}
+.status{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:20px;align-items:center;height:28px;padding:0 14px;background:#1d3348;color:#d5e3f0;font:11.5px 'Fira Code',monospace;white-space:nowrap;overflow:hidden}
+.status .st-dir{margin-left:auto}
+@media(max-width:700px){.codigo{font-size:12px}.codigo .l{padding-left:44px;padding-right:12px;overflow-wrap:anywhere}.codigo .l::before{width:28px}.status .st-dir,.status .st-dir~span{display:none}.gitlog{padding:16px}}
+.term,.editor{font-variant-ligatures:none}

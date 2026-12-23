@@ -11,7 +11,9 @@
   };
   const link = (texto, url) => ({ texto, url });
   const comandos = {
-    help: () => ['whoami     quem eu sou', 'projetos   o que construí', 'abrir X    abre downtown, pingou ou dash',
+    neofetch: () => ['{ ███ }   lucas@epifanio', '{ ██  }   foco: RedM, bots, web', '{ ███ }   editor: VS Code',
+      '          langs: Lua, JS, TS, SQL, Python'],
+    help: () => ['whoami     quem eu sou', 'neofetch   resumo rápido', 'projetos   o que construí', 'abrir X    abre downtown, pingou ou dash',
       'stack      o que uso', 'sobre      minha história', 'contato    fale comigo', 'clear      limpa a tela'],
     whoami: () => ['Lucas Epifanio', 'Servidores RedM/FiveM, bots, sites e sistemas.'],
     projetos: () => [link('downtown/   servidor RedM, site e sistema interno', sites.downtown),
@@ -56,6 +58,28 @@
 
   form.addEventListener('submit', (e) => { e.preventDefault(); rodar(input.value); input.value = ''; });
   document.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => rodar(b.dataset.cmd)));
-  rodar('whoami');
-  rodar('projetos');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inicio = ['neofetch', 'projetos'];
+  let parar = false;
+  ['pointerdown', 'keydown'].forEach((ev) => document.getElementById('term').addEventListener(ev, () => { parar = true; }, { once: true }));
+  async function digitar() {
+    for (const cmd of inicio) {
+      for (let i = 1; !calmo && !parar && i <= cmd.length; i++) {
+        input.value = cmd.slice(0, i);
+        await new Promise((r) => setTimeout(r, 70));
+      }
+      if (parar) return;
+      input.value = '';
+      rodar(cmd);
+    }
+    out.scrollTop = 0;
+  }
+  setTimeout(digitar, calmo ? 0 : 1600);
+
+  const arquivo = document.getElementById('stArq');
+  const nomes = { home: 'home.tsx', about: 'sobre.md', skills: 'stack.json', experience: 'git.log', projects: 'projetos/', contact: 'contato.ts' };
+  const olho = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting && arquivo) arquivo.textContent = nomes[e.target.id];
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  Object.keys(nomes).forEach((id) => { const el = document.getElementById(id); if (el) olho.observe(el); });
 })();
