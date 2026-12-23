@@ -90,7 +90,7 @@ document.getElementById('contactForm').addEventListener('submit', e => {
   e.preventDefault();
   const btn = e.target.querySelector('button');
   btn.textContent = '✓ Mensagem enviada!';
-  btn.style.background = 'linear-gradient(135deg,#00e5ff,#00b050)';
+  btn.style.background = 'linear-gradient(135deg,#86afcb,#00b050)';
   setTimeout(() => {
     btn.innerHTML = 'Enviar Mensagem <i class="fas fa-paper-plane"></i>';
     btn.style.background = '';
