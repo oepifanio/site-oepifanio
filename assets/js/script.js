@@ -1,88 +1,39 @@
-// ─── LOADER ───────────────────────────────────────────
-let p = 0;
-const pct = document.getElementById('lPct');
-const iv = setInterval(() => {
-  p += Math.random() * 15 + 5;
-  if (p >= 100) {
-    p = 100;
-    pct.textContent = '100%';
-    clearInterval(iv);
-    setTimeout(() => {
-      const loader = document.getElementById('loader');
-      loader.style.opacity = '0';
-      loader.style.visibility = 'hidden';
-    }, 500);
+(() => {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const titulo = document.querySelector('.abertura h1');
+
+  if (!calmo) {
+    const mover = () => titulo.style.setProperty('--desliza', (innerWidth > 700 ? -scrollY * 0.35 : 0) + 'px');
+    addEventListener('scroll', mover, { passive: true });
+    mover();
   }
-  pct.textContent = Math.floor(p) + '%';
-}, 100);
 
-// ─── CURSOR ───────────────────────────────────────────
-const cur = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
+  const bolha = document.querySelector('.bolha');
+  const abertura = document.getElementById('inicio');
+  if (!calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, alvoX = 0, alvoY = 0, rodando = false;
+    const passo = () => {
+      x += (alvoX - x) * 0.14; y += (alvoY - y) * 0.14;
+      bolha.style.transform = `translate(${x}px, ${y}px)`;
+      rodando = Math.abs(alvoX - x) + Math.abs(alvoY - y) > 0.5;
+      if (rodando) requestAnimationFrame(passo);
+    };
+    abertura.addEventListener('pointermove', (e) => {
+      alvoX = e.clientX; alvoY = e.clientY;
+      if (!bolha.classList.contains('on')) { x = alvoX; y = alvoY; bolha.classList.add('on'); }
+      if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+    });
+    abertura.addEventListener('pointerleave', () => bolha.classList.remove('on'));
+    addEventListener('scroll', () => bolha.classList.remove('on'), { passive: true });
+  }
 
-document.addEventListener('mousemove', e => {
-  cur.style.left = e.clientX + 'px';
-  cur.style.top = e.clientY + 'px';
-  setTimeout(() => {
-    ring.style.left = e.clientX + 'px';
-    ring.style.top = e.clientY + 'px';
-  }, 60);
-});
+  const menu = document.querySelectorAll('.topo nav a');
+  const olho = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) menu.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('main section').forEach((s) => olho.observe(s));
 
-document.querySelectorAll('a, button').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cur.style.transform = 'translate(-50%,-50%) scale(2)';
-    ring.style.transform = 'translate(-50%,-50%) scale(1.4)';
-  });
-  el.addEventListener('mouseleave', () => {
-    cur.style.transform = 'translate(-50%,-50%) scale(1)';
-    ring.style.transform = 'translate(-50%,-50%) scale(1)';
-  });
-});
-
-// ─── NAV SCROLL ───────────────────────────────────────
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// ─── ACTIVE NAV LINK ──────────────────────────────────
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 200) current = s.id;
-  });
-  navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-  });
-});
-
-// ─── FADE IN ON SCROLL ────────────────────────────────
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-
-// ─── SKILL BARS ───────────────────────────────────────
-const skillObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.querySelectorAll('.skill-fill').forEach(bar => {
-        bar.style.width = bar.dataset.w + '%';
-      });
-    }
-  });
-}, { threshold: 0.2 });
-
-document.querySelectorAll('.skill-cat').forEach(el => skillObs.observe(el));
-
-document.getElementById('menu-btn').addEventListener('click', () => {
-  document.querySelector('.nav-links').classList.toggle('open');
-});
-
-// ─── CONTACT FORM ─────────────────────────────────────
+  const hora = document.getElementById('hora');
+  const marcar = () => { hora.textContent = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' }); };
+  marcar(); setInterval(marcar, 1000);
+})();

@@ -2,278 +2,60 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<button id="menu-btn" style="display:none">☰</button>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Epifanio · Desenvolvedor</title>
 <meta name="description" content="Lucas Epifanio desenvolve servidores RedM e FiveM, bots, sites, aplicativos e sistemas.">
 <link rel="canonical" href="https://oepifanio.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oepifanio.com.br/">
-<meta property="og:title" content="Lucas Epifanio · Dev">
+<meta property="og:title" content="Lucas Epifanio · Desenvolvedor">
 <meta property="og:description" content="Servidores RedM, bots, sites e sistemas.">
 <meta property="og:image" content="https://oepifanio.com.br/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<title>{ E } — Lucas Epifanio · Dev</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta name="theme-color" content="#e8f0f6">
 <link rel="icon" href="/assets/img/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="/assets/css/style.css?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=8">
+<script src="/assets/js/script.js?v=8" defer></script>
 </head>
 <body>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Epifanio, ir para o início"><img src="/assets/img/favicon.svg?v=3" alt="" width="38" height="38"></a>
+  <nav aria-label="Principal"><a href="#inicio" class="on">Início</a><a href="#projetos">Projetos</a><a href="#info">Info</a><a href="#contato">Contato</a></nav>
+</header>
+<div class="bolha" aria-hidden="true"><img src="/assets/img/favicon.svg?v=3" alt=""></div>
 
-<!-- Cursor --->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- Background --->
-<div class="bg-wrap">
-  <div class="bg-grid"></div>
-  <div class="orb orb1"></div>
-  <div class="orb orb2"></div>
-  <div class="orb orb3"></div>
-</div>
-
-<!-- Loader --->
-<div id="loader">
-  <div class="loader-logo"><img src="/assets/img/favicon.svg?v=3" alt="Epifanio"></div>
-  <div class="loader-bar"><div class="loader-fill"></div></div>
-  <div class="loader-pct" id="lPct">0%</div>
-</div>
-
-<!-- Nav -->
-<nav id="nav">
-  <a href="#home" class="nav-logo"><img src="/assets/img/favicon.svg?v=3" alt="Epifanio"></a>
-  <ul class="nav-links">
-    <li><a href="#about" class="nav-link">sobre.md</a></li>
-    <li><a href="#skills" class="nav-link">stack.json</a></li>
-    <li><a href="#experience" class="nav-link">git.log</a></li>
-    <li><a href="#projects" class="nav-link">projetos/</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta"><i class="fas fa-terminal"></i> contato()</a>
-</nav>
-
-<!-- ── HERO ── -->
-<section id="home">
-  <div class="hero-wrap">
-    <div>
-      <div class="hero-tag">
-        <span class="hero-tag-dot"></span>
-        disponível para projetos
-      </div>
-      <h1 class="hero-name">
-        Lucas<br>
-        <span class="hero-sobrenome"><span class="bracket">{ </span>Epifanio<span class="bracket"> }</span></span>
-      </h1>
-      <p class="hero-role">// <span>Software · Dados · Produto</span></p>
-      <p class="hero-desc">Analista de dados por formação, desenvolvedor por escolha. Transformo problemas complexos em soluções simples, úteis e bem construídas.</p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn-primary">Ver Projetos <i class="fas fa-arrow-right"></i></a>
-        <a href="#contact" class="btn-outline">Entre em Contato <i class="fas fa-terminal"></i></a>
-      </div>
-      <div class="hero-socials">
-        <a href="https://github.com/oepifanio" target="_blank" rel="noopener" class="social-link"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/lucas-epifanio-1690303b5/" target="_blank" rel="noopener" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://discord.com/users/362379800326832128" target="_blank" rel="noopener" class="social-link"><i class="fab fa-discord"></i></a>
-        <a href="https://www.instagram.com/lucasepi/" target="_blank" rel="noopener" class="social-link"><i class="fab fa-instagram"></i></a>
-      </div>
-    </div>
-
-    <div class="term" id="term">
-      <div class="term-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="term-title">visitante@oepifanio: ~</span></div>
-      <div class="term-out" id="termOut" aria-live="polite"></div>
-      <form class="term-line" id="termForm" autocomplete="off">
-        <label for="termIn">$</label>
-        <input id="termIn" type="text" spellcheck="false" autocapitalize="off" placeholder="digite help e aperte Enter">
-      </form>
-      <div class="term-atalhos">
-        <button type="button" data-cmd="projetos">projetos</button>
-        <button type="button" data-cmd="stack">stack</button>
-        <button type="button" data-cmd="sobre">sobre</button>
-        <button type="button" data-cmd="contato">contato</button>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-ind">
-    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-    scroll
-  </div>
+<main>
+<section id="inicio" class="abertura">
+  <h1>Lucas Epifanio</h1>
+  <p class="cargo">Desenvolvedor de software</p>
+  <p class="sub">Servidores RedM e FiveM, bots, sites e sistemas. Feitos no Brasil.</p>
 </section>
 
-<!-- ── ABOUT ── -->
-<section id="about">
-  <div class="section-wrap fade-in">
-    <div class="section-tag">~/epifanio/sobre.md</div>
-    <h2 class="section-title">Quem sou <em>eu</em></h2>
-    <div class="divider"></div>
-    <div class="about-grid">
-      <div>
-        <p style="font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px">
-          Analista de dados por formação, <strong style="color:var(--text,#e6f1ff)">desenvolvedor por escolha</strong>. O que me move é construir soluções que resolvam problemas reais, não só que funcionem no papel.
-        </p>
-        <p style="font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:20px">
-          Hoje meu dia a dia passa por sites e aplicações web, apps mobile, automações, bots para Discord, WhatsApp e Telegram, sistemas de gestão e produtos SaaS, além de programar para servidores <strong style="color:var(--text,#e6f1ff)">RedM e FiveM</strong>. Em tudo busco o mesmo: processos organizados, entrega eficiente e uma boa experiência para quem usa.
-        </p>
-        <p style="font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:40px">
-          Minha marca é <code style="color:var(--cyan);font-family:'Fira Code',monospace">{ E }</code> — código, lógica e sistemas. Minimalista, forte e escalável.
-        </p>
-        <div class="about-stats">
-          <div class="stat"><div class="stat-n">15+</div><div class="stat-l"><i class="fas fa-folder-open"></i> Projetos</div></div>
-          <div class="stat"><div class="stat-n">3+</div><div class="stat-l"><i class="fas fa-calendar-alt"></i> Anos Dev</div></div>
-          <div class="stat"><div class="stat-n">∞</div><div class="stat-l"><i class="fab fa-git-alt"></i> Commits</div></div>
-        </div>
-      </div>
-      <div class="code-card">
-        <div class="code-card-header">
-          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-          <span class="code-file">developer.js</span>
-        </div>
-        <div class="code-body">
-          <div><span class="ck">const</span> <span class="cv">developer</span> <span class="co">=</span> <span class="cm">{</span></div>
-          <div>&nbsp;&nbsp;<span class="cp">name</span><span class="co">:</span> <span class="cs">'Lucas Epifanio'</span>,</div>
-          <div>&nbsp;&nbsp;<span class="cp">formacao</span><span class="co">:</span> <span class="cs">'Análise de Dados'</span>,</div>
-          <div>&nbsp;&nbsp;<span class="cp">atua_com</span><span class="co">:</span> [</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">'Web'</span>, <span class="cs">'Mobile'</span>, <span class="cs">'SaaS'</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">'Bots'</span>, <span class="cs">'Automação'</span>, <span class="cs">'RedM'</span>, <span class="cs">'FiveM'</span></div>
-          <div>&nbsp;&nbsp;],</div>
-          <div>&nbsp;&nbsp;<span class="cp">linguagens</span><span class="co">:</span> [<span class="cs">'Lua'</span>, <span class="cs">'JS'</span>, <span class="cs">'TS'</span>, <span class="cs">'SQL'</span>],</div>
-          <div>&nbsp;&nbsp;<span class="cp">available</span><span class="co">:</span> <span class="ck">true</span></div>
-          <div><span class="cm">};</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="projetos" class="trabalhos">
+  <h2>Projetos em destaque</h2>
+  <ul><li><a href="https://downtownroleplay.com.br/" target="_blank" rel="noopener"><img src="/assets/img/tela-downtown.webp" alt="" loading="lazy" width="720" height="450"><span class="nome">Downtown Roleplay</span><span class="desc">Servidor RedM, site e sistema interno, com Saulo Peixoto</span></a></li><li><a href="https://pingou.oepifaniodev.workers.dev" target="_blank" rel="noopener"><img src="/assets/img/tela-pingou.webp" alt="" loading="lazy" width="720" height="450"><span class="nome">Pingou</span><span class="desc">Pix e ferramentas para lives (protótipo)</span></a></li><li><a href="https://www.dashplayer.com.br/" target="_blank" rel="noopener"><img src="/assets/img/tela-dash.webp" alt="" loading="lazy" width="720" height="450"><span class="nome">Dash Player</span><span class="desc">Painel do jogador para FiveM e RedM</span></a></li><li><div tabindex="0"><img src="/assets/img/catimbo.png" alt="" loading="lazy" width="720" height="450"><span class="nome">Bot Catimbó</span><span class="desc">Bot de Discord: tickets, whitelist, captcha, PIX e logs</span></div></li></ul>
 </section>
 
-<!-- ── SKILLS ── -->
-<section id="skills">
-  <div class="section-wrap fade-in">
-    <div class="section-tag">~/epifanio/stack.json</div>
-    <h2 class="section-title">O que eu <em>domino</em></h2>
-    <div class="divider"></div>
-    <div class="editor "><div class="editor-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="aba">stack.json</span></div><div class="codigo"><div class="l"><span class="p">{</span></div><div class="l">&nbsp;&nbsp;<span class="k">"dados"</span>: [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"MySQL"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"SQLite"</span>],</div><div class="l">&nbsp;&nbsp;<span class="k">"front"</span>: [<span class="s">"JavaScript"</span>, <span class="s">"TypeScript"</span>, <span class="s">"React"</span>, <span class="s">"Refine"</span>, <span class="s">"HTML5"</span>, <span class="s">"CSS"</span>],</div><div class="l">&nbsp;&nbsp;<span class="k">"back_e_jogos"</span>: [<span class="s">"Node.js"</span>, <span class="s">"Express"</span>, <span class="s">"Lua"</span>, <span class="s">"RedM"</span>, <span class="s">"FiveM"</span>],</div><div class="l">&nbsp;&nbsp;<span class="k">"nuvem"</span>: [<span class="s">"Cloudflare"</span>, <span class="s">"R2 Storage"</span>, <span class="s">"Workers"</span>],</div><div class="l">&nbsp;&nbsp;<span class="k">"ferramentas"</span>: [<span class="s">"Git"</span>, <span class="s">"GitHub"</span>, <span class="s">"VS Code"</span>, <span class="s">"ESLint"</span>],</div><div class="l">&nbsp;&nbsp;<span class="k">"atuacao"</span>: [<span class="s">"Web"</span>, <span class="s">"Mobile"</span>, <span class="s">"Automações"</span>, <span class="s">"Bots Discord"</span>, <span class="s">"Bots WhatsApp"</span>, <span class="s">"Bots Telegram"</span>, <span class="s">"Sistemas de gestão"</span>, <span class="s">"SaaS"</span>]</div><div class="l"><span class="p">}</span></div></div></div>
-  </div>
+<section id="info" class="info">
+  <div class="grupo"><h2>Sobre</h2><p>Analista de dados por formação, desenvolvedor por escolha. Gosto de transformar problema complicado em solução simples, útil e bem construída.</p></div>
+  <div class="grupo"><h2>Serviços</h2><ul><li>Servidores RedM e FiveM</li><li>Bots para Discord, WhatsApp e Telegram</li><li>Sites e aplicativos</li><li>Sistemas de gestão e SaaS</li><li>Automações e dados</li></ul></div>
+  <div class="grupo"><h2>Tecnologias</h2><ul><li>JavaScript e TypeScript</li><li>Lua</li><li>React e Node.js</li><li>Python e SQL</li><li>Cloudflare</li></ul></div>
 </section>
 
-<!-- ── EXPERIENCE ── -->
-<section id="experience">
-  <div class="section-wrap fade-in">
-    <div class="section-tag">~/epifanio/git.log</div>
-    <h2 class="section-title">Minha <em>trajetória</em></h2>
-    <div class="divider"></div>
-    <div class="editor "><div class="editor-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="aba">git.log</span></div><div class="gitlog"><div class="cmd">$ git log --graph</div><article><div class="hash">commit 2024 — hoje <span class="head">(HEAD -&gt; atual)</span></div><div class="autor">Onde: { E } — Independente</div><h3>Desenvolvedor Full Stack Freelance</h3><p>Desenvolvimento de bots Discord avançados, sistemas de tickets, verificação por captcha, integração com GitHub API e GitHub Pages. Criação de sites e landing pages para clientes.</p></article><article><div class="hash">commit 2022 — 2024</div><div class="autor">Onde: Projetos Pessoais &amp; Open Source</div><h3>Desenvolvedor Front-end</h3><p>Desenvolvimento de interfaces modernas, sistemas web e automações. Aprendizado de boas práticas de código, versionamento e deploy.</p></article><article><div class="hash">commit 2021 — 2022</div><div class="autor">Onde: Self-taught Developer</div><h3>Início na Programação</h3><p>Primeiros passos com HTML, CSS e JavaScript. Criação dos primeiros projetos e descoberta da paixão por desenvolvimento de sistemas.</p></article></div></div>
+<section id="contato" class="contato">
+  <div class="cartao">
+    <p class="pilula">Vamos conversar</p>
+    <a href="https://discord.com/users/362379800326832128" class="grande" target="_blank" rel="noopener">Chamar no Discord</a>
+    <div class="redes"><a href="https://www.instagram.com/lucasepi/" class="rede" target="_blank" rel="noopener">Instagram<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://www.linkedin.com/in/lucas-epifanio-1690303b5/" class="rede" target="_blank" rel="noopener">LinkedIn<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://github.com/oepifanio" class="rede" target="_blank" rel="noopener">GitHub<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
+</main>
 
-<!-- ── PROJECTS ── -->
-<section id="projects">
-  <div class="section-wrap fade-in">
-    <div class="section-tag">~/epifanio/projetos/</div>
-    <h2 class="section-title">O que eu <em>construí</em></h2>
-    <div class="divider"></div>
-    <div class="projects-grid">
-      <div class="proj-card">
-        <div class="proj-img">
-          <div class="proj-links">
-            <a href="https://downtownroleplay.com.br/" target="_blank" rel="noopener" class="proj-link"><i class="fas fa-external-link-alt"></i></a>
-          </div>
-          <div class="janela"><span>downtownroleplay.com.br</span><img src="/assets/img/tela-downtown.webp" alt="Tela do site Downtown Roleplay" loading="lazy"></div>
-        </div>
-        <div class="proj-body">
-          <h3 class="proj-title">Downtown Roleplay</h3>
-          <p class="proj-desc">Ecossistema completo: site da comunidade, sistema interno de Dev e servidor RedM, em parceria com Saulo Peixoto.</p>
-          <div class="proj-tags"><span class="tag">RedM</span><span class="tag">Lua</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span></div>
-        </div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-img">
-          <div class="proj-links">
-            <a href="https://pingou.oepifaniodev.workers.dev" target="_blank" rel="noopener" class="proj-link"><i class="fas fa-external-link-alt"></i></a>
-          </div>
-          <div class="janela"><span>pingou.oepifaniodev.workers.dev</span><img src="/assets/img/tela-pingou.webp" alt="Tela do site Pingou" loading="lazy"></div>
-        </div>
-        <div class="proj-body">
-          <h3 class="proj-title">Pingou</h3>
-          <p class="proj-desc">Pix e ferramentas para lives: alertas com voz, metas, sorteios e 14 jogos 3D de chat. Protótipo no ar, com Pix ainda em teste.</p>
-          <div class="proj-tags"><span class="tag">JavaScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Twitch</span><span class="tag">Kick</span></div>
-        </div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-img">
-          <div class="proj-links">
-            <a href="https://www.dashplayer.com.br/" target="_blank" rel="noopener" class="proj-link"><i class="fas fa-external-link-alt"></i></a>
-          </div>
-          <div class="janela"><span>dashplayer.com.br</span><img src="/assets/img/tela-dash.webp" alt="Tela do site Dash Player" loading="lazy"></div>
-        </div>
-        <div class="proj-body">
-          <h3 class="proj-title">Dash Player</h3>
-          <p class="proj-desc">O painel que pertence ao player: progresso, patrimônio e identidade do jogador em um só lugar, para servidores FiveM e RedM.</p>
-          <div class="proj-tags"><span class="tag">FiveM</span><span class="tag">RedM</span><span class="tag">SQL</span><span class="tag">Discord</span></div>
-        </div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-img">
-          <img src="/assets/img/catimbo.png" alt="Logo Catimbó">
-        </div>
-        <div class="proj-body">
-          <h3 class="proj-title">Bot Catimbó</h3>
-          <p class="proj-desc">Bot de Discord para uma cidade RedM: tickets, whitelist no RSGCore, captcha, status do servidor, PIX, sorteios e logs.</p>
-          <div class="proj-tags"><span class="tag">Discord.js</span><span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">RedM</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="section-wrap fade-in">
-    <div class="section-tag">~/epifanio/contato.ts</div>
-    <h2 class="section-title">Vamos <em>conversar</em></h2>
-    <div class="divider"></div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
-          <div><div class="contact-label">Instagram</div><a href="https://www.instagram.com/lucasepi/" target="_blank" rel="noopener" class="contact-val">@lucasepi</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
-          <div><div class="contact-label">LinkedIn</div><a href="https://www.linkedin.com/in/lucas-epifanio-1690303b5/" target="_blank" rel="noopener" class="contact-val">Lucas Epifanio</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fab fa-github"></i></div>
-          <div><div class="contact-label">GitHub</div><a href="https://github.com/oepifanio" target="_blank" rel="noopener" class="contact-val">oepifanio</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fab fa-discord"></i></div>
-          <div><div class="contact-label">Discord</div><a href="https://discord.com/users/362379800326832128" target="_blank" rel="noopener" class="contact-val">epifanio</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <div><div class="contact-label">Localização</div><span class="contact-val">Brasil 🇧🇷</span></div>
-        </div>
-      </div>
-      <div class="editor contato-editor"><div class="editor-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="aba">contato.ts</span></div><div class="codigo"><div class="l"><span class="kw">const</span> <span class="v">contato</span> = {</div><div class="l">&nbsp;&nbsp;<span class="k">discord</span>: <a href="https://discord.com/users/362379800326832128" target="_blank" rel="noopener">"epifanio"</a>,</div><div class="l">&nbsp;&nbsp;<span class="k">instagram</span>: <a href="https://www.instagram.com/lucasepi/" target="_blank" rel="noopener">"@lucasepi"</a>,</div><div class="l">&nbsp;&nbsp;<span class="k">linkedin</span>: <a href="https://www.linkedin.com/in/lucas-epifanio-1690303b5/" target="_blank" rel="noopener">"Lucas Epifanio"</a>,</div><div class="l">&nbsp;&nbsp;<span class="k">github</span>: <a href="https://github.com/oepifanio" target="_blank" rel="noopener">"oepifanio"</a>,</div><div class="l">};</div><div class="l"><span class="com">// clique em um valor para abrir a conversa</span></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer>
-  <span class="footer-logo"><img src="/assets/img/favicon.svg?v=3" alt="Epifanio"></span>
-  <span class="footer-text">© 2026 Lucas Epifanio · Feito com código e café</span>
-  <div class="footer-socials">
-    <a href="https://github.com/oepifanio" target="_blank" rel="noopener" class="social-link"><i class="fab fa-github"></i></a>
-    <a href="https://www.linkedin.com/in/lucas-epifanio-1690303b5/" target="_blank" rel="noopener" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-    <a href="https://discord.com/users/362379800326832128" target="_blank" rel="noopener" class="social-link"><i class="fab fa-discord"></i></a>
-    <a href="https://www.instagram.com/lucasepi/" target="_blank" rel="noopener" class="social-link"><i class="fab fa-instagram"></i></a>
-  </div>
-</footer>
-
-<script src="/assets/js/script.js?v=7"></script>
-<script src="/assets/js/terminal.js?v=7"></script>
-<div class="status" aria-hidden="true"><span>⎇ main</span><span id="stArq">home.tsx</span><span class="st-dir">UTF-8</span><span>pt-BR</span><span>oepifanio.com.br</span></div>
+<footer><p>© 2026 Lucas Epifanio</p><p><span id="hora"></span> Brasil</p></footer>
 </body>
 </html>
