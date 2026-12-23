@@ -46,6 +46,16 @@ h1,h2,p{text-wrap:balance}
 .grupo li::before{content:'— '}
 .grupo p{max-width:30ch;text-wrap:pretty}
 
+.tec{padding-top:34px}
+.tec h2{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin-bottom:24px}
+.colunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.coluna{background:var(--tinta);color:var(--fundo);border-radius:20px;padding:10px}
+.coluna h3{display:flex;justify-content:space-between;gap:8px;padding:8px 8px 14px;font-size:13px;font-weight:600}
+.coluna h3 span{opacity:.6;font-weight:400;font-variant-numeric:tabular-nums}
+.coluna ul{list-style:none;display:grid;gap:6px}
+.coluna li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(232,240,246,.09);font-size:15px}
+.coluna svg{width:18px;height:18px;flex:none}
+@media(max-width:700px){.colunas{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.coluna li{font-size:14px;gap:8px}}
 .contato{padding:0 var(--lado)}
 .cartao{background:var(--tinta);color:var(--fundo);border-radius:var(--raio);padding:clamp(48px,6vw,90px) 22px;text-align:center}
 .pilula{display:inline-block;background:var(--fundo);color:var(--tinta);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;text-transform:uppercase}
