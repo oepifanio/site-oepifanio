@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -26,14 +29,14 @@
 
 <!-- Loader --->
 <div id="loader">
-  <div class="loader-logo">{ E }</div>
+  <div class="loader-logo"><img src="/assets/img/favicon.svg" alt="Epifanio"></div>
   <div class="loader-bar"><div class="loader-fill"></div></div>
   <div class="loader-pct" id="lPct">0%</div>
 </div>
 
 <!-- Nav -->
 <nav id="nav">
-  <a href="#home" class="nav-logo">{ E }</a>
+  <a href="#home" class="nav-logo"><img src="/assets/img/favicon.svg" alt="Epifanio"></a>
   <ul class="nav-links">
     <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> about</a></li>
     <li><a href="#skills" class="nav-link"><i class="fas fa-code"></i> skills</a></li>
@@ -91,19 +94,8 @@
             <polyline points="60,90 60,60 90,60"/><polyline points="310,60 340,60 340,90"/>
             <polyline points="60,310 60,340 90,340"/><polyline points="340,310 340,340 310,340"/>
           </g>
-          <g filter="url(#glow)">
-            <path d="M128,130 C108,130 100,140 100,158 L100,188 C100,200 92,205 80,205 C92,205 100,210 100,222 L100,252 C100,270 108,280 128,280" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
-            <path d="M272,130 C292,130 300,140 300,158 L300,188 C300,200 308,205 320,205 C308,205 300,210 300,222 L300,252 C300,270 292,280 272,280" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
-          </g>
-          <g filter="url(#glow)" fill="url(#g)">
-            <rect x="168" y="148" width="7" height="110" rx="2"/>
-            <rect x="168" y="148" width="58" height="7" rx="2"/>
-            <rect x="168" y="197" width="46" height="7" rx="2"/>
-            <rect x="168" y="251" width="58" height="7" rx="2"/>
-          </g>
-          <circle cx="200" cy="320" r="3" fill="#00e5ff" opacity=".5"/>
-          <circle cx="188" cy="320" r="2" fill="#00e5ff" opacity=".25"/>
-          <circle cx="212" cy="320" r="2" fill="#00e5ff" opacity=".25"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00CFFF" /><stop offset="1" stop-color="#0084FF" /></linearGradient></defs>
+          <g filter="url(#glow)" transform="translate(60,60) scale(1.4)"><path fill="none" stroke="url(#lg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="11" d="M58 45C38 45 42 62 42 78S40 100 24 100C40 100 42 106 42 122S38 155 58 155" /><path fill="none" stroke="url(#lg)" stroke-linecap="round" stroke-linejoin="round" stroke-width="11" d="M142 45C162 45 158 62 158 78S160 100 176 100C160 100 158 106 158 122S162 155 142 155" /><g fill="url(#lg)"><rect x="72" y="62" width="58" height="17" rx="8.5" /><rect x="72" y="91.5" width="40" height="17" rx="8.5" /><rect x="72" y="121" width="58" height="17" rx="8.5" /></g></g>
         </svg>
       </div>
       <div class="float-badge badge-a"><i class="fab fa-node-js"></i> Node.js</div>
@@ -328,7 +320,7 @@
 
 <!-- Footer -->
 <footer>
-  <span class="footer-logo">{ E }</span>
+  <span class="footer-logo"><img src="/assets/img/favicon.svg" alt="Epifanio"></span>
   <span class="footer-text">© 2026 Lucas Epifanio · Feito com código e café</span>
   <div class="footer-socials">
     <a href="https://github.com/oepifanio" target="_blank" rel="noopener" class="social-link"><i class="fab fa-github"></i></a>
