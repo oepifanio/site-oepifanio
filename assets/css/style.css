@@ -257,3 +257,4 @@ body { overflow-x: hidden; }
 .loader-logo img{height:96px;width:96px}
 .footer-logo img{height:34px;width:34px;display:block}
 .hero-sobrenome{white-space:nowrap}
+@media(max-width:768px){.scroll-ind{display:none}}
