@@ -49,8 +49,7 @@ h1,h2,p{text-wrap:balance}
 .contato{padding:0 var(--lado)}
 .cartao{background:var(--tinta);color:var(--fundo);border-radius:var(--raio);padding:clamp(48px,6vw,90px) 22px;text-align:center}
 .pilula{display:inline-block;background:var(--fundo);color:var(--tinta);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;text-transform:uppercase}
-.grande{display:block;margin:44px auto 60px;max-width:12ch;font-size:clamp(2.8rem,7.4vw,6.6rem);font-weight:500;line-height:1.04;letter-spacing:-.03em;text-underline-offset:.13em;text-decoration-thickness:.045em}
-.redes{display:flex;flex-wrap:wrap;justify-content:center;gap:18px clamp(24px,8vw,120px)}
+.redes{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px clamp(24px,8vw,120px)}
 .rede{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
 .seta{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid currentColor;transition:background-color .2s,color .2s}
 .seta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
