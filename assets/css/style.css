@@ -30,7 +30,7 @@ h1,h2,p{text-wrap:balance}
 .trabalhos .nome{display:inline-block;font-size:clamp(2.3rem,6.4vw,5.8rem);font-weight:500;line-height:1.05;letter-spacing:-.03em;text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.14em}
 .trabalhos .desc{display:block;margin-top:6px;opacity:.82}
 .trabalhos img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:18px;margin-bottom:14px}
-.trabalhos img[src$="catimbo.png"]{object-fit:contain;object-position:center;padding:12%;background:var(--fundo)}
+.trabalhos img[src$="catimbo.png"]{object-fit:contain;object-position:center;padding:clamp(24px,3vw,44px);background:var(--fundo)}
 @media(min-width:900px) and (hover:hover){
   .trabalhos ul:hover li>*,.trabalhos ul:focus-within li>*{opacity:.4}
   .trabalhos ul li>*{transition:opacity .2s}
